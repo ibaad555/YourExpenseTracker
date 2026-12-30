@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Summary</title>
+
+    <link rel="icon" type="image/png" sizes="any" href="YOUREXPENSETRACKER.png?v=3">
+    <link rel="shortcut icon" type="image/png" href="YOUREXPENSETRACKER.png?v=3">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        body{
+            margin: 0px;
+            padding: 0px;
+            background-color: #FFFFFF;
+        }
+        #bar{
+            display: flex;
+            align-items: center;
+            height: 10dvh;
+            width: 100%;
+            background-color: #254558;
+
+        }
+        #greeting{
+            height: 5dvh;
+            width: 30dvw;
+            margin-left: 0.5%;
+            padding: 10px;
+            color: #ffffff;
+            font-weight: 600;
+            font-family: "Anton", sans-serif;
+
+        }
+        #btn-box{
+            display: flex;
+            justify-content: end;
+            align-items: center;
+
+            height: 5dvh;
+            width: 90%;
+        }
+        #addSalary,#addExpense{
+            height: 5dvh;
+            width: 10dvw;
+            background-color: #267161;
+            color: white;
+            font-weight: bolder;
+           font-family: "Anton", sans-serif;
+             display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 1vmin;
+            margin-right: 25px;
+            cursor: pointer;
+            border: none;
+
+        }
+       #addExpense:hover{
+            background-color: #468c7d;
+        }
+        #addSalary:hover{
+            background-color: #468c7d;
+        }
+        #allBoxes{
+            height: 20vmin;
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+
+        }
+        #expense-box,#spending-box,#saving-box{
+            height: 25vmin;
+            width: 20%;
+            border-radius: 2dvmin;
+            margin-top: 5vmin;
+            border: 2px solid gainsboro;
+
+        }
+        #expense-box{
+            background-color: #F0FDF4
+        }
+        #spending-box{
+            background-color:  #FEF2F2;
+        }
+        #saving-box{
+            background-color: #EFF6FF;
+        }
+            #tittle,#tittle2,#tittle3{
+                margin-left: 20px;
+                font-size: large;
+                font-family: "Anton", sans-serif;
+
+            }
+            #tittle2{
+                color: #EF4444;
+            }
+
+            #tittle3{
+                color: #3B82F6;
+            }
+            #tittle{
+                color: #22C55E;
+            }
+
+            #currency,#currency2,#currency3{
+                font-size: large;
+                font-family: "Anton", sans-serif;
+                line-height: 0.1;
+                margin-left: 15dvh;
+            }
+            #boxData,#boxData2,#boxData3{
+                font-family: "Anton", sans-serif;
+                /*line-height: 0.5;*/
+                margin-left: 1%;
+            }
+            #Income,#Expense,#saving{
+                font-size: xxx-large;
+                margin-left: 30px;
+                margin-top: 20px;
+
+            }
+            #icon,#icon2{
+                color: black;
+                margin-right: 10px;
+
+
+            }
+            #incomeIcon{
+                border-radius: 1%;
+                color: #22C55E;
+
+
+            }
+            #spendingIcon{
+                color: #EF4444;
+            }
+            #savingIcon{
+                color: #3B82F6;
+            }
+            #ExpensePopup,#SalaryPopup{
+                /*margin-top: 10vh;*/
+                background-color: #fffbf2;
+                height: 90dvh;
+                width:30dvw;
+                border-radius: 2%;
+            }
+            #selectCode{
+                margin-top: 5%;
+                height: 50dvh;
+                width:30dvw;
+                border-radius: 2%;
+                border: 2px solid black;
+            }
+
+        #SaveBtn,#SaveIncome-btn,#choose{
+            background: #267161;
+            height: 8vmin;
+            width: 20vmin;
+            border: none;
+            border-radius: 5px;
+
+        }
+
+        #SaveBtn:hover{
+            background-color: #73baad;
+        }
+        #userSelectedcode,#Description,#price,#expense-category,#country2,#Merchant,#income2,#country,#IncomeType,#Date,#parchesDate{
+            height: 8dvh;
+            width: 30dvw;
+            font-size: large;
+            margin-top: 5px;
+            border: 3px solid black;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        #XMark,#XMark2{
+            margin-top: -2.5vmin;
+            margin-left: 98%;
+            height: 5vmin;
+            width: 5vmin;
+            display: flex;
+            align-items: center;
+
+        }
+        #XMark:hover{
+            cursor: pointer;
+        }
+        #XMark2:hover{
+            cursor: pointer;
+        }
+
+       #message{
+            margin-left:60px;
+            margin-bottom: 10px;
+            font-family: "Anton", sans-serif;
+        }
+       .lastWeakInfo{
+           margin-top: 10vmin;
+           margin-left: 10vmin;
+           margin-right: 10vmin;
+           display: flex;
+           flex-direction: column;
+           /*background-color: #F7F6F3;*/
+           /*border: black solid 2px;*/
+           border-radius: 4px;
+           height: 50vmin;
+           width: 90%;
+
+       }
+
+
+        .names {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr 0.8fr 0.8fr 1fr 1.2fr;
+            align-items: center;
+            column-gap: 16px;
+            height: 5vmin;
+            width: 90%;
+            margin-bottom: 10px;
+
+            font-size: large;
+            font-weight: bold;
+            font-family: "Microsoft Sans Serif", serif;
+            color: gray;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        .names > * {
+            text-align: center;
+        }
+
+        #strip{
+            height: 11vmin;
+            width: 100%;
+            border-radius: 3px;
+            background-color: #2596be;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            margin-top: 20vmin;
+        }
+        /*.lastWeakInfo .databasing:nth-child(1),*/
+        /*.lastWeakInfo .databasing:nth-child(2){*/
+        /*    text-align: left;*/
+        /*    justify-self: start;*/
+        /*}*/
+        .lastWeakInfo .names > :nth-child(1),
+        .lastWeakInfo .names > :nth-child(2),
+        .lastWeakInfo .names > :nth-child(5),
+        .lastWeakInfo .names > :nth-child(6){
+            text-align: left;
+            justify-self: start;
+        }
+        .lastWeakInfo .databasing > :nth-child(1),
+        .lastWeakInfo .databasing > :nth-child(2),
+        .lastWeakInfo .databasing > :nth-child(5),
+        .lastWeakInfo .databasing > :nth-child(6){
+            text-align: left;
+            justify-self: start;
+            padding-left: 6px;
+        }
+
+        /*.names > *,*/
+        /*.databasing > * {*/
+        /*    text-align: center;*/
+        /*}*/
+       .databasing{
+           height: 5vmin;
+           width: 90%;
+           color: black;
+           display: grid;
+           grid-template-columns: 2fr 1.2fr 0.8fr 0.8fr 1fr 1.2fr;
+           align-items: center;
+           grid-auto-rows: max-content;
+           align-content: start;
+           /*min-height: 1px;*/
+           column-gap: 16px;
+           row-gap: 4px;
+           font-size: medium;
+           font-weight: normal;
+           font-family: "Microsoft Sans Serif", serif;
+            margin-left: -1vmin;
+           /*margin-top: 4px;*/
+
+          /*background-color:  #EFF6FF;*/
+           border-radius: 5px;
+           /*margin-bottom: 20px;*/
+       }
+
+        #firstDate,#lastDate,#option{
+            height: 4dvh;
+            width: 15dvw;
+            font-size: medium;
+            margin-top: 3px;
+            /*border: 3px solid black;*/
+            border-radius: 4px;
+            border: none;
+            margin-bottom: 10px;
+
+            color: black;
+        }
+        .databasing > * {
+            text-align: center;
+        }
+        #logo{
+
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: "Anton", sans-serif;
+            font-size: xx-large;
+            font-weight: 800;
+            letter-spacing: -2.7px;
+            line-height: 3vmin;
+            color: black;
+            /*transform: translateY(-8px);*/
+            margin-top: 1vmin;
+
+        }
+        #addExpense:disabled{
+            opacity: 0.55;
+        }
+        #label,#label2{
+            color: black;
+            font-weight: bold;
+            font-family: "Anton", sans-serif;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="bar">
+        <div id = "greeting">Welcome, </div>
+        <div id="btn-box">
+            <button id="addExpense">
+                <i id="icon" class="fa-solid fa-plus"></i>  Add Expense
+            </button>
+            <button id="addSalary">
+                <i id="icon2" class="fa-solid fa-plus"></i> Add Income
+            </button>
+
+        </div>
+    </div>
+
+    <div id="allBoxes">
+
+        <div id = "expense-box">
+
+            <div>
+
+            <h1 id="boxData">
+                <i id="incomeIcon" class="fa-solid fa-wallet"></i>
+            <span id="tittle">This month income</span><br>
+                <span id="Income"></span><br>
+                <span id="currency"></span>
+            </h1>
+            </div>
+        </div>
+
+        <div id = "spending-box">
+            <h1 id="boxData2">
+                <i id="spendingIcon" class="fa-solid fa-arrow-trend-down"></i>
+                <span id="tittle2">This month spending</span><br>
+                <span id="Expense"></span><br>
+                <span id="currency2"></span>
+            </h1>
+
+        </div>
+
+        <div id = "saving-box">
+            <h1 id="boxData3">
+                <i id="savingIcon" class="fa-solid fa-piggy-bank"></i>
+                <span id="tittle3">This month saving</span><br>
+                <span id="saving"></span><br>
+                <span id="currency3"></span>
+            </h1>
+
+        </div>
+    </div>
+
+    <dialog id = "ExpensePopup">
+        <i id="XMark" class="fa-solid fa-xmark"></i>
+            <h1>Expense</h1>
+            <input type="text" placeholder="Description" id="Description"><br>
+
+            <input type="Number" placeholder="Amount" id="price"><br>
+        <select id="country2" name="currency">
+
+            <option value="">Select Currency</option>
+
+            <option value="AFN">Afghanistan (AFN)</option>
+            <option value="ALL">Albania (ALL)</option>
+            <option value="DZD">Algeria (DZD)</option>
+            <option value="EUR">Andorra (EUR)</option>
+            <option value="AOA">Angola (AOA)</option>
+            <option value="XCD">Antigua and Barbuda (XCD)</option>
+            <option value="ARS">Argentina (ARS)</option>
+            <option value="AMD">Armenia (AMD)</option>
+            <option value="AUD">Australia (AUD)</option>
+            <option value="EUR">Austria (EUR)</option>
+            <option value="AZN">Azerbaijan (AZN)</option>
+            <option value="BSD">Bahamas (BSD)</option>
+            <option value="BHD">Bahrain (BHD)</option>
+            <option value="BDT">Bangladesh (BDT)</option>
+            <option value="BBD">Barbados (BBD)</option>
+            <option value="BYN">Belarus (BYN)</option>
+            <option value="EUR">Belgium (EUR)</option>
+            <option value="BZD">Belize (BZD)</option>
+            <option value="XOF">Benin (XOF)</option>
+            <option value="BTN">Bhutan (BTN)</option>
+            <option value="BOB">Bolivia (BOB)</option>
+            <option value="BAM">Bosnia and Herzegovina (BAM)</option>
+            <option value="BWP">Botswana (BWP)</option>
+            <option value="BRL">Brazil (BRL)</option>
+            <option value="BND">Brunei (BND)</option>
+            <option value="EUR">Bulgaria (EUR)</option>
+            <option value="XOF">Burkina Faso (XOF)</option>
+            <option value="BIF">Burundi (BIF)</option>
+            <option value="CVE">Cabo Verde (CVE)</option>
+            <option value="KHR">Cambodia (KHR)</option>
+            <option value="XAF">Cameroon (XAF)</option>
+            <option value="CAD">Canada (CAD)</option>
+            <option value="XAF">Central African Republic (XAF)</option>
+            <option value="XAF">Chad (XAF)</option>
+            <option value="CLP">Chile (CLP)</option>
+            <option value="CNY">China (CNY)</option>
+            <option value="COP">Colombia (COP)</option>
+            <option value="KMF">Comoros (KMF)</option>
+            <option value="CRC">Costa Rica (CRC)</option>
+            <option value="XOF">Côte d'Ivoire (XOF)</option>
+            <option value="EUR">Croatia (EUR)</option>
+            <option value="CUP">Cuba (CUP)</option>
+            <option value="EUR">Cyprus (EUR)</option>
+            <option value="CZK">Czechia (CZK)</option>
+            <option value="CDF">Democratic Republic of the Congo (CDF)</option>
+            <option value="DKK">Denmark (DKK)</option>
+            <option value="DJF">Djibouti (DJF)</option>
+            <option value="XCD">Dominica (XCD)</option>
+            <option value="DOP">Dominican Republic (DOP)</option>
+            <option value="USD">Ecuador (USD)</option>
+            <option value="EGP">Egypt (EGP)</option>
+            <option value="USD">El Salvador (USD)</option>
+            <option value="XAF">Equatorial Guinea (XAF)</option>
+            <option value="ERN">Eritrea (ERN)</option>
+            <option value="EUR">Estonia (EUR)</option>
+            <option value="SZL">Eswatini (SZL)</option>
+            <option value="ETB">Ethiopia (ETB)</option>
+            <option value="FJD">Fiji (FJD)</option>
+            <option value="EUR">Finland (EUR)</option>
+            <option value="EUR">France (EUR)</option>
+            <option value="XAF">Gabon (XAF)</option>
+            <option value="GMD">Gambia (GMD)</option>
+            <option value="GEL">Georgia (GEL)</option>
+            <option value="EUR">Germany (EUR)</option>
+            <option value="GHS">Ghana (GHS)</option>
+            <option value="EUR">Greece (EUR)</option>
+            <option value="XCD">Grenada (XCD)</option>
+            <option value="GTQ">Guatemala (GTQ)</option>
+            <option value="GNF">Guinea (GNF)</option>
+            <option value="XOF">Guinea-Bissau (XOF)</option>
+            <option value="GYD">Guyana (GYD)</option>
+            <option value="HTG">Haiti (HTG)</option>
+            <option value="HNL">Honduras (HNL)</option>
+            <option value="HUF">Hungary (HUF)</option>
+            <option value="ISK">Iceland (ISK)</option>
+            <option value="INR">India (INR)</option>
+            <option value="IDR">Indonesia (IDR)</option>
+            <option value="IRR">Iran (IRR)</option>
+            <option value="IQD">Iraq (IQD)</option>
+            <option value="EUR">Ireland (EUR)</option>
+            <option value="ILS">Israel (ILS)</option>
+            <option value="EUR">Italy (EUR)</option>
+            <option value="JMD">Jamaica (JMD)</option>
+            <option value="JPY">Japan (JPY)</option>
+            <option value="JOD">Jordan (JOD)</option>
+            <option value="KZT">Kazakhstan (KZT)</option>
+            <option value="KES">Kenya (KES)</option>
+            <option value="AUD">Kiribati (AUD)</option>
+            <option value="KWD">Kuwait (KWD)</option>
+            <option value="KGS">Kyrgyzstan (KGS)</option>
+            <option value="LAK">Laos (LAK)</option>
+            <option value="EUR">Latvia (EUR)</option>
+            <option value="LBP">Lebanon (LBP)</option>
+            <option value="LSL">Lesotho (LSL)</option>
+            <option value="LRD">Liberia (LRD)</option>
+            <option value="LYD">Libya (LYD)</option>
+            <option value="CHF">Liechtenstein (CHF)</option>
+            <option value="EUR">Lithuania (EUR)</option>
+            <option value="EUR">Luxembourg (EUR)</option>
+            <option value="MGA">Madagascar (MGA)</option>
+            <option value="MWK">Malawi (MWK)</option>
+            <option value="MYR">Malaysia (MYR)</option>
+            <option value="MVR">Maldives (MVR)</option>
+            <option value="XOF">Mali (XOF)</option>
+            <option value="EUR">Malta (EUR)</option>
+            <option value="USD">Marshall Islands (USD)</option>
+            <option value="MRU">Mauritania (MRU)</option>
+            <option value="MUR">Mauritius (MUR)</option>
+            <option value="MXN">Mexico (MXN)</option>
+            <option value="USD">Micronesia (USD)</option>
+            <option value="MDL">Moldova (MDL)</option>
+            <option value="EUR">Monaco (EUR)</option>
+            <option value="MNT">Mongolia (MNT)</option>
+            <option value="EUR">Montenegro (EUR)</option>
+            <option value="MAD">Morocco (MAD)</option>
+            <option value="MZN">Mozambique (MZN)</option>
+            <option value="MMK">Myanmar (MMK)</option>
+            <option value="NAD">Namibia (NAD)</option>
+            <option value="AUD">Nauru (AUD)</option>
+            <option value="NPR">Nepal (NPR)</option>
+            <option value="EUR">Netherlands (EUR)</option>
+            <option value="NZD">New Zealand (NZD)</option>
+            <option value="NIO">Nicaragua (NIO)</option>
+            <option value="XOF">Niger (XOF)</option>
+            <option value="NGN">Nigeria (NGN)</option>
+            <option value="KPW">North Korea (KPW)</option>
+            <option value="MKD">North Macedonia (MKD)</option>
+            <option value="NOK">Norway (NOK)</option>
+            <option value="OMR">Oman (OMR)</option>
+            <option value="PKR">Pakistan (PKR)</option>
+            <option value="USD">Palau (USD)</option>
+            <option value="">Palestine (N/A)</option>
+            <option value="PAB">Panama (PAB / USD)</option>
+            <option value="PGK">Papua New Guinea (PGK)</option>
+            <option value="PYG">Paraguay (PYG)</option>
+            <option value="PEN">Peru (PEN)</option>
+            <option value="PHP">Philippines (PHP)</option>
+            <option value="PLN">Poland (PLN)</option>
+            <option value="EUR">Portugal (EUR)</option>
+            <option value="QAR">Qatar (QAR)</option>
+            <option value="XAF">Republic of the Congo (XAF)</option>
+            <option value="RON">Romania (RON)</option>
+            <option value="RUB">Russia (RUB)</option>
+            <option value="RWF">Rwanda (RWF)</option>
+            <option value="XCD">Saint Kitts and Nevis (XCD)</option>
+            <option value="XCD">Saint Lucia (XCD)</option>
+            <option value="XCD">Saint Vincent and the Grenadines (XCD)</option>
+            <option value="WST">Samoa (WST)</option>
+            <option value="EUR">San Marino (EUR)</option>
+            <option value="STN">São Tomé and Príncipe (STN)</option>
+            <option value="SAR">Saudi Arabia (SAR)</option>
+            <option value="XOF">Senegal (XOF)</option>
+            <option value="RSD">Serbia (RSD)</option>
+            <option value="SCR">Seychelles (SCR)</option>
+            <option value="SLE">Sierra Leone (SLE)</option>
+            <option value="SGD">Singapore (SGD)</option>
+            <option value="EUR">Slovakia (EUR)</option>
+            <option value="EUR">Slovenia (EUR)</option>
+            <option value="SBD">Solomon Islands (SBD)</option>
+            <option value="SOS">Somalia (SOS)</option>
+            <option value="ZAR">South Africa (ZAR)</option>
+            <option value="KRW">South Korea (KRW)</option>
+            <option value="SSP">South Sudan (SSP)</option>
+            <option value="EUR">Spain (EUR)</option>
+            <option value="LKR">Sri Lanka (LKR)</option>
+            <option value="SDG">Sudan (SDG)</option>
+            <option value="SRD">Suriname (SRD)</option>
+            <option value="SEK">Sweden (SEK)</option>
+            <option value="CHF">Switzerland (CHF)</option>
+            <option value="SYP">Syria (SYP)</option>
+            <option value="TJS">Tajikistan (TJS)</option>
+            <option value="TZS">Tanzania (TZS)</option>
+            <option value="THB">Thailand (THB)</option>
+            <option value="USD">Timor-Leste (USD)</option>
+            <option value="XOF">Togo (XOF)</option>
+            <option value="TOP">Tonga (TOP)</option>
+            <option value="TTD">Trinidad and Tobago (TTD)</option>
+            <option value="TND">Tunisia (TND)</option>
+            <option value="TRY">Turkey (TRY)</option>
+            <option value="TMT">Turkmenistan (TMT)</option>
+            <option value="AUD">Tuvalu (AUD)</option>
+            <option value="UGX">Uganda (UGX)</option>
+            <option value="UAH">Ukraine (UAH)</option>
+            <option value="AED">United Arab Emirates (AED)</option>
+            <option value="GBP">United Kingdom (GBP)</option>
+            <option value="USD">United States (USD)</option>
+            <option value="UYU">Uruguay (UYU)</option>
+            <option value="UZS">Uzbekistan (UZS)</option>
+            <option value="VUV">Vanuatu (VUV)</option>
+            <option value="EUR">Vatican City (EUR)</option>
+            <option value="VES">Venezuela (VES)</option>
+            <option value="VND">Vietnam (VND)</option>
+            <option value="YER">Yemen (YER)</option>
+            <option value="ZMW">Zambia (ZMW)</option>
+            <option value="ZWG">Zimbabwe (ZWG)</option>
+
+        </select>
+            <select id="expense-category" name="category">
+
+                <option value="">-- Select a category --</option>
+                <option value="housing">Housing</option>
+                <option value="food">Food & Groceries</option>
+                <option value="transportation">Transportation</option>
+                <option value="utilities">Utilities</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="Other">other</option>
+            </select>
+
+            <input type="text" placeholder="Merchant" id="Merchant"><br>
+        <label for="parchesDate" id="label">Parches Date:</label>
+            <input type="date" id="parchesDate" placeholder="ParchesDate">
+        <br>
+        <br>
+        <br>
+
+            <button id="SaveBtn">Save</button>
+    </dialog>
+
+    <dialog id = "SalaryPopup">
+        <i id="XMark2" class="fa-solid fa-xmark"></i>
+        <h1>Income</h1>
+
+        <input type="Number" placeholder="Amount" id="income2"><br>
+
+        <select id="IncomeType" name="category">
+
+            <option value="">-- Select a category --</option>
+            <option value="Salary / Wages">Salary / Wages</option>
+            <option value="Freelance / Side Hustle">Freelance / Side Hustle</option>
+            <option value="Business Income">Business Income</option>
+            <option value="Investments / Dividends">Investments / Dividends</option>
+            <option value="Rental Income">Rental Income</option>
+            <option value="Gifts / Bonus">Gifts / Bonus</option>
+            <option value="Other">other</option>
+
+        </select>
+
+
+
+        <select id="country" name="currency">
+
+            <option value=""> Select Currency</option>
+
+            <option value="AFN">Afghanistan (AFN)</option>
+            <option value="ALL">Albania (ALL)</option>
+            <option value="DZD">Algeria (DZD)</option>
+            <option value="EUR">Andorra (EUR)</option>
+            <option value="AOA">Angola (AOA)</option>
+            <option value="XCD">Antigua and Barbuda (XCD)</option>
+            <option value="ARS">Argentina (ARS)</option>
+            <option value="AMD">Armenia (AMD)</option>
+            <option value="AUD">Australia (AUD)</option>
+            <option value="EUR">Austria (EUR)</option>
+            <option value="AZN">Azerbaijan (AZN)</option>
+            <option value="BSD">Bahamas (BSD)</option>
+            <option value="BHD">Bahrain (BHD)</option>
+            <option value="BDT">Bangladesh (BDT)</option>
+            <option value="BBD">Barbados (BBD)</option>
+            <option value="BYN">Belarus (BYN)</option>
+            <option value="EUR">Belgium (EUR)</option>
+            <option value="BZD">Belize (BZD)</option>
+            <option value="XOF">Benin (XOF)</option>
+            <option value="BTN">Bhutan (BTN)</option>
+            <option value="BOB">Bolivia (BOB)</option>
+            <option value="BAM">Bosnia and Herzegovina (BAM)</option>
+            <option value="BWP">Botswana (BWP)</option>
+            <option value="BRL">Brazil (BRL)</option>
+            <option value="BND">Brunei (BND)</option>
+            <option value="EUR">Bulgaria (EUR)</option>
+            <option value="XOF">Burkina Faso (XOF)</option>
+            <option value="BIF">Burundi (BIF)</option>
+            <option value="CVE">Cabo Verde (CVE)</option>
+            <option value="KHR">Cambodia (KHR)</option>
+            <option value="XAF">Cameroon (XAF)</option>
+            <option value="CAD">Canada (CAD)</option>
+            <option value="XAF">Central African Republic (XAF)</option>
+            <option value="XAF">Chad (XAF)</option>
+            <option value="CLP">Chile (CLP)</option>
+            <option value="CNY">China (CNY)</option>
+            <option value="COP">Colombia (COP)</option>
+            <option value="KMF">Comoros (KMF)</option>
+            <option value="CRC">Costa Rica (CRC)</option>
+            <option value="XOF">Côte d'Ivoire (XOF)</option>
+            <option value="EUR">Croatia (EUR)</option>
+            <option value="CUP">Cuba (CUP)</option>
+            <option value="EUR">Cyprus (EUR)</option>
+            <option value="CZK">Czechia (CZK)</option>
+            <option value="CDF">Democratic Republic of the Congo (CDF)</option>
+            <option value="DKK">Denmark (DKK)</option>
+            <option value="DJF">Djibouti (DJF)</option>
+            <option value="XCD">Dominica (XCD)</option>
+            <option value="DOP">Dominican Republic (DOP)</option>
+            <option value="USD">Ecuador (USD)</option>
+            <option value="EGP">Egypt (EGP)</option>
+            <option value="USD">El Salvador (USD)</option>
+            <option value="XAF">Equatorial Guinea (XAF)</option>
+            <option value="ERN">Eritrea (ERN)</option>
+            <option value="EUR">Estonia (EUR)</option>
+            <option value="SZL">Eswatini (SZL)</option>
+            <option value="ETB">Ethiopia (ETB)</option>
+            <option value="FJD">Fiji (FJD)</option>
+            <option value="EUR">Finland (EUR)</option>
+            <option value="EUR">France (EUR)</option>
+            <option value="XAF">Gabon (XAF)</option>
+            <option value="GMD">Gambia (GMD)</option>
+            <option value="GEL">Georgia (GEL)</option>
+            <option value="EUR">Germany (EUR)</option>
+            <option value="GHS">Ghana (GHS)</option>
+            <option value="EUR">Greece (EUR)</option>
+            <option value="XCD">Grenada (XCD)</option>
+            <option value="GTQ">Guatemala (GTQ)</option>
+            <option value="GNF">Guinea (GNF)</option>
+            <option value="XOF">Guinea-Bissau (XOF)</option>
+            <option value="GYD">Guyana (GYD)</option>
+            <option value="HTG">Haiti (HTG)</option>
+            <option value="HNL">Honduras (HNL)</option>
+            <option value="HUF">Hungary (HUF)</option>
+            <option value="ISK">Iceland (ISK)</option>
+            <option value="INR">India (INR)</option>
+            <option value="IDR">Indonesia (IDR)</option>
+            <option value="IRR">Iran (IRR)</option>
+            <option value="IQD">Iraq (IQD)</option>
+            <option value="EUR">Ireland (EUR)</option>
+            <option value="ILS">Israel (ILS)</option>
+            <option value="EUR">Italy (EUR)</option>
+            <option value="JMD">Jamaica (JMD)</option>
+            <option value="JPY">Japan (JPY)</option>
+            <option value="JOD">Jordan (JOD)</option>
+            <option value="KZT">Kazakhstan (KZT)</option>
+            <option value="KES">Kenya (KES)</option>
+            <option value="AUD">Kiribati (AUD)</option>
+            <option value="KWD">Kuwait (KWD)</option>
+            <option value="KGS">Kyrgyzstan (KGS)</option>
+            <option value="LAK">Laos (LAK)</option>
+            <option value="EUR">Latvia (EUR)</option>
+            <option value="LBP">Lebanon (LBP)</option>
+            <option value="LSL">Lesotho (LSL)</option>
+            <option value="LRD">Liberia (LRD)</option>
+            <option value="LYD">Libya (LYD)</option>
+            <option value="CHF">Liechtenstein (CHF)</option>
+            <option value="EUR">Lithuania (EUR)</option>
+            <option value="EUR">Luxembourg (EUR)</option>
+            <option value="MGA">Madagascar (MGA)</option>
+            <option value="MWK">Malawi (MWK)</option>
+            <option value="MYR">Malaysia (MYR)</option>
+            <option value="MVR">Maldives (MVR)</option>
+            <option value="XOF">Mali (XOF)</option>
+            <option value="EUR">Malta (EUR)</option>
+            <option value="USD">Marshall Islands (USD)</option>
+            <option value="MRU">Mauritania (MRU)</option>
+            <option value="MUR">Mauritius (MUR)</option>
+            <option value="MXN">Mexico (MXN)</option>
+            <option value="USD">Micronesia (USD)</option>
+            <option value="MDL">Moldova (MDL)</option>
+            <option value="EUR">Monaco (EUR)</option>
+            <option value="MNT">Mongolia (MNT)</option>
+            <option value="EUR">Montenegro (EUR)</option>
+            <option value="MAD">Morocco (MAD)</option>
+            <option value="MZN">Mozambique (MZN)</option>
+            <option value="MMK">Myanmar (MMK)</option>
+            <option value="NAD">Namibia (NAD)</option>
+            <option value="AUD">Nauru (AUD)</option>
+            <option value="NPR">Nepal (NPR)</option>
+            <option value="EUR">Netherlands (EUR)</option>
+            <option value="NZD">New Zealand (NZD)</option>
+            <option value="NIO">Nicaragua (NIO)</option>
+            <option value="XOF">Niger (XOF)</option>
+            <option value="NGN">Nigeria (NGN)</option>
+            <option value="KPW">North Korea (KPW)</option>
+            <option value="MKD">North Macedonia (MKD)</option>
+            <option value="NOK">Norway (NOK)</option>
+            <option value="OMR">Oman (OMR)</option>
+            <option value="PKR">Pakistan (PKR)</option>
+            <option value="USD">Palau (USD)</option>
+            <option value="">Palestine (N/A)</option>
+            <option value="PAB">Panama (PAB / USD)</option>
+            <option value="PGK">Papua New Guinea (PGK)</option>
+            <option value="PYG">Paraguay (PYG)</option>
+            <option value="PEN">Peru (PEN)</option>
+            <option value="PHP">Philippines (PHP)</option>
+            <option value="PLN">Poland (PLN)</option>
+            <option value="EUR">Portugal (EUR)</option>
+            <option value="QAR">Qatar (QAR)</option>
+            <option value="XAF">Republic of the Congo (XAF)</option>
+            <option value="RON">Romania (RON)</option>
+            <option value="RUB">Russia (RUB)</option>
+            <option value="RWF">Rwanda (RWF)</option>
+            <option value="XCD">Saint Kitts and Nevis (XCD)</option>
+            <option value="XCD">Saint Lucia (XCD)</option>
+            <option value="XCD">Saint Vincent and the Grenadines (XCD)</option>
+            <option value="WST">Samoa (WST)</option>
+            <option value="EUR">San Marino (EUR)</option>
+            <option value="STN">São Tomé and Príncipe (STN)</option>
+            <option value="SAR">Saudi Arabia (SAR)</option>
+            <option value="XOF">Senegal (XOF)</option>
+            <option value="RSD">Serbia (RSD)</option>
+            <option value="SCR">Seychelles (SCR)</option>
+            <option value="SLE">Sierra Leone (SLE)</option>
+            <option value="SGD">Singapore (SGD)</option>
+            <option value="EUR">Slovakia (EUR)</option>
+            <option value="EUR">Slovenia (EUR)</option>
+            <option value="SBD">Solomon Islands (SBD)</option>
+            <option value="SOS">Somalia (SOS)</option>
+            <option value="ZAR">South Africa (ZAR)</option>
+            <option value="KRW">South Korea (KRW)</option>
+            <option value="SSP">South Sudan (SSP)</option>
+            <option value="EUR">Spain (EUR)</option>
+            <option value="LKR">Sri Lanka (LKR)</option>
+            <option value="SDG">Sudan (SDG)</option>
+            <option value="SRD">Suriname (SRD)</option>
+            <option value="SEK">Sweden (SEK)</option>
+            <option value="CHF">Switzerland (CHF)</option>
+            <option value="SYP">Syria (SYP)</option>
+            <option value="TJS">Tajikistan (TJS)</option>
+            <option value="TZS">Tanzania (TZS)</option>
+            <option value="THB">Thailand (THB)</option>
+            <option value="USD">Timor-Leste (USD)</option>
+            <option value="XOF">Togo (XOF)</option>
+            <option value="TOP">Tonga (TOP)</option>
+            <option value="TTD">Trinidad and Tobago (TTD)</option>
+            <option value="TND">Tunisia (TND)</option>
+            <option value="TRY">Turkey (TRY)</option>
+            <option value="TMT">Turkmenistan (TMT)</option>
+            <option value="AUD">Tuvalu (AUD)</option>
+            <option value="UGX">Uganda (UGX)</option>
+            <option value="UAH">Ukraine (UAH)</option>
+            <option value="AED">United Arab Emirates (AED)</option>
+            <option value="GBP">United Kingdom (GBP)</option>
+            <option value="USD">United States (USD)</option>
+            <option value="UYU">Uruguay (UYU)</option>
+            <option value="UZS">Uzbekistan (UZS)</option>
+            <option value="VUV">Vanuatu (VUV)</option>
+            <option value="EUR">Vatican City (EUR)</option>
+            <option value="VES">Venezuela (VES)</option>
+            <option value="VND">Vietnam (VND)</option>
+            <option value="YER">Yemen (YER)</option>
+            <option value="ZMW">Zambia (ZMW)</option>
+            <option value="ZWG">Zimbabwe (ZWG)</option>
+
+        </select>
+            <label for="Date" id="label2">When  did you get income:</label>
+        <input type="date" placeholder="Salary receive date" id="Date"><br>
+
+        <br>
+        <br>
+        <br>
+
+        <button id="SaveIncome-btn">Save</button>
+    </dialog>
+
+    <dialog id="selectCode">
+        <p id="message">Pick a country code to convert your currency <br> or turn on location access, and we'll select it for you.</p>
+        <select id="userSelectedcode" name="currency">
+
+            <option value=""> Select Currency</option>
+
+            <option value="AFN">Afghanistan (AFN)</option>
+            <option value="ALL">Albania (ALL)</option>
+            <option value="DZD">Algeria (DZD)</option>
+            <option value="EUR">Andorra (EUR)</option>
+            <option value="AOA">Angola (AOA)</option>
+            <option value="XCD">Antigua and Barbuda (XCD)</option>
+            <option value="ARS">Argentina (ARS)</option>
+            <option value="AMD">Armenia (AMD)</option>
+            <option value="AUD">Australia (AUD)</option>
+            <option value="EUR">Austria (EUR)</option>
+            <option value="AZN">Azerbaijan (AZN)</option>
+            <option value="BSD">Bahamas (BSD)</option>
+            <option value="BHD">Bahrain (BHD)</option>
+            <option value="BDT">Bangladesh (BDT)</option>
+            <option value="BBD">Barbados (BBD)</option>
+            <option value="BYN">Belarus (BYN)</option>
+            <option value="EUR">Belgium (EUR)</option>
+            <option value="BZD">Belize (BZD)</option>
+            <option value="XOF">Benin (XOF)</option>
+            <option value="BTN">Bhutan (BTN)</option>
+            <option value="BOB">Bolivia (BOB)</option>
+            <option value="BAM">Bosnia and Herzegovina (BAM)</option>
+            <option value="BWP">Botswana (BWP)</option>
+            <option value="BRL">Brazil (BRL)</option>
+            <option value="BND">Brunei (BND)</option>
+            <option value="EUR">Bulgaria (EUR)</option>
+            <option value="XOF">Burkina Faso (XOF)</option>
+            <option value="BIF">Burundi (BIF)</option>
+            <option value="CVE">Cabo Verde (CVE)</option>
+            <option value="KHR">Cambodia (KHR)</option>
+            <option value="XAF">Cameroon (XAF)</option>
+            <option value="CAD">Canada (CAD)</option>
+            <option value="XAF">Central African Republic (XAF)</option>
+            <option value="XAF">Chad (XAF)</option>
+            <option value="CLP">Chile (CLP)</option>
+            <option value="CNY">China (CNY)</option>
+            <option value="COP">Colombia (COP)</option>
+            <option value="KMF">Comoros (KMF)</option>
+            <option value="CRC">Costa Rica (CRC)</option>
+            <option value="XOF">Côte d'Ivoire (XOF)</option>
+            <option value="EUR">Croatia (EUR)</option>
+            <option value="CUP">Cuba (CUP)</option>
+            <option value="EUR">Cyprus (EUR)</option>
+            <option value="CZK">Czechia (CZK)</option>
+            <option value="CDF">Democratic Republic of the Congo (CDF)</option>
+            <option value="DKK">Denmark (DKK)</option>
+            <option value="DJF">Djibouti (DJF)</option>
+            <option value="XCD">Dominica (XCD)</option>
+            <option value="DOP">Dominican Republic (DOP)</option>
+            <option value="USD">Ecuador (USD)</option>
+            <option value="EGP">Egypt (EGP)</option>
+            <option value="USD">El Salvador (USD)</option>
+            <option value="XAF">Equatorial Guinea (XAF)</option>
+            <option value="ERN">Eritrea (ERN)</option>
+            <option value="EUR">Estonia (EUR)</option>
+            <option value="SZL">Eswatini (SZL)</option>
+            <option value="ETB">Ethiopia (ETB)</option>
+            <option value="FJD">Fiji (FJD)</option>
+            <option value="EUR">Finland (EUR)</option>
+            <option value="EUR">France (EUR)</option>
+            <option value="XAF">Gabon (XAF)</option>
+            <option value="GMD">Gambia (GMD)</option>
+            <option value="GEL">Georgia (GEL)</option>
+            <option value="EUR">Germany (EUR)</option>
+            <option value="GHS">Ghana (GHS)</option>
+            <option value="EUR">Greece (EUR)</option>
+            <option value="XCD">Grenada (XCD)</option>
+            <option value="GTQ">Guatemala (GTQ)</option>
+            <option value="GNF">Guinea (GNF)</option>
+            <option value="XOF">Guinea-Bissau (XOF)</option>
+            <option value="GYD">Guyana (GYD)</option>
+            <option value="HTG">Haiti (HTG)</option>
+            <option value="HNL">Honduras (HNL)</option>
+            <option value="HUF">Hungary (HUF)</option>
+            <option value="ISK">Iceland (ISK)</option>
+            <option value="INR">India (INR)</option>
+            <option value="IDR">Indonesia (IDR)</option>
+            <option value="IRR">Iran (IRR)</option>
+            <option value="IQD">Iraq (IQD)</option>
+            <option value="EUR">Ireland (EUR)</option>
+            <option value="ILS">Israel (ILS)</option>
+            <option value="EUR">Italy (EUR)</option>
+            <option value="JMD">Jamaica (JMD)</option>
+            <option value="JPY">Japan (JPY)</option>
+            <option value="JOD">Jordan (JOD)</option>
+            <option value="KZT">Kazakhstan (KZT)</option>
+            <option value="KES">Kenya (KES)</option>
+            <option value="AUD">Kiribati (AUD)</option>
+            <option value="KWD">Kuwait (KWD)</option>
+            <option value="KGS">Kyrgyzstan (KGS)</option>
+            <option value="LAK">Laos (LAK)</option>
+            <option value="EUR">Latvia (EUR)</option>
+            <option value="LBP">Lebanon (LBP)</option>
+            <option value="LSL">Lesotho (LSL)</option>
+            <option value="LRD">Liberia (LRD)</option>
+            <option value="LYD">Libya (LYD)</option>
+            <option value="CHF">Liechtenstein (CHF)</option>
+            <option value="EUR">Lithuania (EUR)</option>
+            <option value="EUR">Luxembourg (EUR)</option>
+            <option value="MGA">Madagascar (MGA)</option>
+            <option value="MWK">Malawi (MWK)</option>
+            <option value="MYR">Malaysia (MYR)</option>
+            <option value="MVR">Maldives (MVR)</option>
+            <option value="XOF">Mali (XOF)</option>
+            <option value="EUR">Malta (EUR)</option>
+            <option value="USD">Marshall Islands (USD)</option>
+            <option value="MRU">Mauritania (MRU)</option>
+            <option value="MUR">Mauritius (MUR)</option>
+            <option value="MXN">Mexico (MXN)</option>
+            <option value="USD">Micronesia (USD)</option>
+            <option value="MDL">Moldova (MDL)</option>
+            <option value="EUR">Monaco (EUR)</option>
+            <option value="MNT">Mongolia (MNT)</option>
+            <option value="EUR">Montenegro (EUR)</option>
+            <option value="MAD">Morocco (MAD)</option>
+            <option value="MZN">Mozambique (MZN)</option>
+            <option value="MMK">Myanmar (MMK)</option>
+            <option value="NAD">Namibia (NAD)</option>
+            <option value="AUD">Nauru (AUD)</option>
+            <option value="NPR">Nepal (NPR)</option>
+            <option value="EUR">Netherlands (EUR)</option>
+            <option value="NZD">New Zealand (NZD)</option>
+            <option value="NIO">Nicaragua (NIO)</option>
+            <option value="XOF">Niger (XOF)</option>
+            <option value="NGN">Nigeria (NGN)</option>
+            <option value="KPW">North Korea (KPW)</option>
+            <option value="MKD">North Macedonia (MKD)</option>
+            <option value="NOK">Norway (NOK)</option>
+            <option value="OMR">Oman (OMR)</option>
+            <option value="PKR">Pakistan (PKR)</option>
+            <option value="USD">Palau (USD)</option>
+            <option value="">Palestine (N/A)</option>
+            <option value="PAB">Panama (PAB / USD)</option>
+            <option value="PGK">Papua New Guinea (PGK)</option>
+            <option value="PYG">Paraguay (PYG)</option>
+            <option value="PEN">Peru (PEN)</option>
+            <option value="PHP">Philippines (PHP)</option>
+            <option value="PLN">Poland (PLN)</option>
+            <option value="EUR">Portugal (EUR)</option>
+            <option value="QAR">Qatar (QAR)</option>
+            <option value="XAF">Republic of the Congo (XAF)</option>
+            <option value="RON">Romania (RON)</option>
+            <option value="RUB">Russia (RUB)</option>
+            <option value="RWF">Rwanda (RWF)</option>
+            <option value="XCD">Saint Kitts and Nevis (XCD)</option>
+            <option value="XCD">Saint Lucia (XCD)</option>
+            <option value="XCD">Saint Vincent and the Grenadines (XCD)</option>
+            <option value="WST">Samoa (WST)</option>
+            <option value="EUR">San Marino (EUR)</option>
+            <option value="STN">São Tomé and Príncipe (STN)</option>
+            <option value="SAR">Saudi Arabia (SAR)</option>
+            <option value="XOF">Senegal (XOF)</option>
+            <option value="RSD">Serbia (RSD)</option>
+            <option value="SCR">Seychelles (SCR)</option>
+            <option value="SLE">Sierra Leone (SLE)</option>
+            <option value="SGD">Singapore (SGD)</option>
+            <option value="EUR">Slovakia (EUR)</option>
+            <option value="EUR">Slovenia (EUR)</option>
+            <option value="SBD">Solomon Islands (SBD)</option>
+            <option value="SOS">Somalia (SOS)</option>
+            <option value="ZAR">South Africa (ZAR)</option>
+            <option value="KRW">South Korea (KRW)</option>
+            <option value="SSP">South Sudan (SSP)</option>
+            <option value="EUR">Spain (EUR)</option>
+            <option value="LKR">Sri Lanka (LKR)</option>
+            <option value="SDG">Sudan (SDG)</option>
+            <option value="SRD">Suriname (SRD)</option>
+            <option value="SEK">Sweden (SEK)</option>
+            <option value="CHF">Switzerland (CHF)</option>
+            <option value="SYP">Syria (SYP)</option>
+            <option value="TJS">Tajikistan (TJS)</option>
+            <option value="TZS">Tanzania (TZS)</option>
+            <option value="THB">Thailand (THB)</option>
+            <option value="USD">Timor-Leste (USD)</option>
+            <option value="XOF">Togo (XOF)</option>
+            <option value="TOP">Tonga (TOP)</option>
+            <option value="TTD">Trinidad and Tobago (TTD)</option>
+            <option value="TND">Tunisia (TND)</option>
+            <option value="TRY">Turkey (TRY)</option>
+            <option value="TMT">Turkmenistan (TMT)</option>
+            <option value="AUD">Tuvalu (AUD)</option>
+            <option value="UGX">Uganda (UGX)</option>
+            <option value="UAH">Ukraine (UAH)</option>
+            <option value="AED">United Arab Emirates (AED)</option>
+            <option value="GBP">United Kingdom (GBP)</option>
+            <option value="USD">United States (USD)</option>
+            <option value="UYU">Uruguay (UYU)</option>
+            <option value="UZS">Uzbekistan (UZS)</option>
+            <option value="VUV">Vanuatu (VUV)</option>
+            <option value="EUR">Vatican City (EUR)</option>
+            <option value="VES">Venezuela (VES)</option>
+            <option value="VND">Vietnam (VND)</option>
+            <option value="YER">Yemen (YER)</option>
+            <option value="ZMW">Zambia (ZMW)</option>
+            <option value="ZWG">Zimbabwe (ZWG)</option>
+
+        </select>
+        <button id = "choose">Pick</button>
+    </dialog>
+        <div id="strip">
+            <h1 id="logo">Your Expense
+                <span>Tracker</span>
+            </h1>
+            <div>
+                <label id="startDate" for="firstDate">From Date:</label>
+            <input type="Date" id = "firstDate" placeholder="start date">
+                <label id="EndDate" for="lastDate">Last Date:</label>
+            <input type="Date" id = "lastDate" name="EndDate" placeholder="start date">
+            </div>
+            <div id = "select option">
+            <select id="option">
+                <option value = "week"> select time duration</option>
+                <option value = "month"> From  last month</option>
+                <option value = "year"> From last year</option>
+            </select>
+            </div>
+        </div>
+    <div class = "lastWeakInfo">
+        <div class="names"><span>Expense Description</span> <span>Merchant</span> <span>Amount</span> <span>Currency</span> <span>Expense Type</span> <span>Purchase Date</span></div>
+
+        <div id="Expense-row"></div>
+    </div>
+    <script src="expensesummary.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>loginPage</title>
+    <link rel="icon" type="image/png" sizes="any" href="YOUREXPENSETRACKER.png?v=3">
+    <link rel="shortcut icon" type="image/png" href="YOUREXPENSETRACKER.png?v=3">
+
+    <style>
+        body{
+            background-color: #f5f7fa;
+            margin: 0px;
+            padding: 0px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #login-box{
+            margin-top: 7%;
+            padding-top: 5rem;
+            width: 40dvw;
+            height: 70dvh;
+            background-color: #fffbf2;
+            border: 2px solid #000000;
+            border-radius: 4px;
+            box-shadow: 0 10px 40px rgb(71 67 67 / 5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 3rem;
+            /*justify-content: center;*/
+            /*align-items: center;*/
+
+
+        }
+
+        #username,#Password{
+            /*margin-top: 5vmin;*/
+            margin-left: 10dvmin;
+            border: 1px solid black;
+            border-radius: 5px;
+            height: 5dvh;
+            width: 30dvw;
+            font-size: large;
+
+
+        }
+        #username{
+            margin-bottom: 5vmin;
+        }
+        #login-btn{
+            height: 20rem;
+            width: 8rem;
+            margin-left: 30px;
+            background: linear-gradient(180deg, #004aad, #337ae0);
+            color: #ffffff;
+            font-size: larger;
+            border: none;
+            border-radius: 0.5rem;;
+            margin-top: 15vmin;
+            font-weight: 600;
+            padding: 10px 12px;
+            cursor: pointer;
+
+        }
+        #login-btn:hover{
+            background-color: #0c2957;
+
+        }
+        #links{
+            display: flex;
+            flex-direction: row;
+            gap: 11vmax;
+        }
+        #createPassword,#forgetPassword{
+            color: #004aad;
+            text-decoration: none;
+            padding-top: 10px;
+            margin-left: 50px;
+
+        }
+
+        #logo{
+
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+
+            font-family: "Anton", sans-serif;
+            font-size: xx-large;
+            font-weight: 800;
+            letter-spacing: -2.7px;
+            line-height: 3vmin;
+            color: black;
+            /*transform: translateY(-8px);*/
+            margin-top: 10vmin;
+            margin-left: 50%;
+
+        }
+        /*#box1{*/
+        /*    margin-top: 3rem;*/
+
+        /*}*/
+        #error-msg{
+            margin-left: 10dvh;
+            margin-bottom: 3px;
+            font-family: "Microsoft Sans Serif";
+        }
+    </style>
+</head>
+<body>
+
+    <div id = "login-box">
+
+        <div id="box1">
+        <p id="error-msg"></p>
+        <input type="text" placeholder="UserName" id="username"> <br>
+        <input type="password" placeholder="Password" id="Password">
+        </div>
+        <div id ="links">
+            <a href="forgetPassword.html" id="forgetPassword"> Forget Password</a>
+            <a href="createAccount.html" id="createPassword"> Create Account</a>
+        </div>
+
+        <button id="login-btn">Login</button>
+        <h1 id="logo">Your Expense
+            <span>Tracker</span>
+        </h1>
+    </div>
+<!--    <img src="YOUREXPENSETRACKER.png" width="64" alt="logo test">-->
+    <script src="loginpage.js"></script>
+</body>
+</html>
